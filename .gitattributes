@@ -7,3 +7,4 @@
 /web17-tests/fixtures/** text eol=lf
 /deploy/oracle/*.sh text eol=lf
 /deploy/oracle/Caddyfile text eol=lf
+/deploy/tunnel/Caddyfile text eol=lf

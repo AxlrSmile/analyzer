@@ -1,0 +1,31 @@
+# Local password gate for the Cloudflare quick tunnel.
+# cloudflared -> 127.0.0.1:8081 (this Caddy, password) -> 127.0.0.1:8080 (analyzer web)
+{
+	auto_https off
+	admin off
+}
+
+:8081 {
+	bind 127.0.0.1
+
+	basic_auth {
+		{$DEMO_USER} {$DEMO_PASSWORD_HASH}
+	}
+
+	request_body {
+		max_size 3MB
+	}
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+
+	reverse_proxy 127.0.0.1:8080 {
+		transport http {
+			response_header_timeout 15m
+		}
+	}
+}
