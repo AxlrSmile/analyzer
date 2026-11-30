@@ -1,0 +1,7 @@
+# Only the Maven project is needed to build the image.
+*
+!mvnw
+!pom.xml
+!.mvn
+!src
+src/test

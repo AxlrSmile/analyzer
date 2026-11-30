@@ -1,0 +1,25 @@
+# HTTPS (Let's Encrypt, automatic) + password for every request.
+{$SITE_ADDRESS} {
+	basic_auth {
+		{$DEMO_USER} {$DEMO_PASSWORD_HASH}
+	}
+
+	request_body {
+		max_size 3MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+
+	reverse_proxy app:8080 {
+		# a scan on CPU can take several minutes
+		transport http {
+			response_header_timeout 15m
+		}
+	}
+}

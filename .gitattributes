@@ -5,3 +5,5 @@
 # Historical installer payloads and fixtures are verified by byte-level hashes.
 /web-v*-files/** text eol=lf
 /web17-tests/fixtures/** text eol=lf
+/deploy/oracle/*.sh text eol=lf
+/deploy/oracle/Caddyfile text eol=lf
